@@ -4,19 +4,26 @@
 3. Create a txt file to save the user input using the native fs node module.
 */
 
-import inquirer  from "inquirer";
+import inquirer from "inquirer";
 import qr from "qr-image";
 import fs from "fs";
 
 inquirer
-  .prompt([{
-    message:"Type in your URL:",
-    name:"URL",
-  }])
+  .prompt([
+    {
+      message: "Type in your URL:",
+      name: "URL",
+    },
+  ])
   .then((answers) => {
     const url = answers.URL;
     var qrImg = qr.image(url);
     qrImg.pipe(fs.createWriteStream("qr-1.png"));
+
+    fs.writeFile("URL.txt", url, (err) => {
+      if (err) throw err;
+      console.log("The file has been saved!");
+    });
 
   })
   .catch((error) => {
@@ -26,7 +33,3 @@ inquirer
       // Something else went wrong
     }
   });
-
-
-
-
